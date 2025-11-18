@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MyAndroidApp"
+rootProject.name = "TaskManager"
 include(":app")
 

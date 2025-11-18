@@ -1,6 +1,4 @@
 <resources>
-    <string name="app_name">MyAndroidApp</string>
-    <string name="welcome_message">Welcome to My Android App!</string>
-    <string name="click_me">Click Me!</string>
+    <string name="app_name">Task Manager</string>
 </resources>
 

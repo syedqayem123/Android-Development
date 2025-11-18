@@ -1,124 +1,286 @@
-# MyAndroidApp
+# Task Manager - Android App
 
-A simple Android application built with Kotlin and Android Studio.
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-green.svg" alt="Platform">
+  <img src="https://img.shields.io/badge/Language-Kotlin-blue.svg" alt="Language">
+  <img src="https://img.shields.io/badge/MinSDK-24-orange.svg" alt="MinSDK">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License">
+</p>
 
-## Features
+A modern, feature-rich Task Manager application built with the latest Android development technologies. This app demonstrates professional Android development practices including **MVVM architecture**, **Jetpack Compose UI**, **Room Database**, and comprehensive testing.
 
-- Modern Android app structure using Kotlin
-- Material Design components
-- Simple interactive UI with button click counter
-- Built with Android SDK 34
-- Minimum SDK 24 (Android 7.0)
+## 📱 Features
 
-## Project Structure
+- ✅ **Create, Read, Update, Delete (CRUD)** operations for tasks
+- 📝 Rich task details with title, description, and priority levels
+- 🎯 Filter tasks by status (All, Active, Completed)
+- ⚡ Real-time updates using Kotlin Flow
+- 🎨 Modern Material Design 3 UI with Jetpack Compose
+- 🗄️ Local data persistence with Room Database
+- 🔄 Clean MVVM architecture with Repository pattern
+- 🧪 Unit and instrumentation tests included
+- 🌙 Adaptive theming support
+- ♿ Accessible and responsive UI
+
+## 🏗️ Architecture
+
+This app follows **MVVM (Model-View-ViewModel)** architecture pattern with Clean Architecture principles:
 
 ```
-MyAndroidApp/
-├── app/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/com/example/myandroidapp/
-│   │       │   └── MainActivity.kt
-│   │       ├── res/
-│   │       │   ├── layout/
-│   │       │   │   └── activity_main.xml
-│   │       │   ├── values/
-│   │       │   │   ├── colors.xml
-│   │       │   │   ├── strings.xml
-│   │       │   │   └── themes.xml
-│   │       │   └── xml/
-│   │       └── AndroidManifest.xml
-│   ├── build.gradle.kts
-│   └── proguard-rules.pro
-├── build.gradle.kts
-├── settings.gradle.kts
-└── gradle.properties
+┌─────────────────────────────────────────┐
+│             Presentation Layer          │
+│  (Jetpack Compose UI + ViewModels)     │
+└──────────────┬──────────────────────────┘
+               │
+┌──────────────▼──────────────────────────┐
+│            Domain Layer                 │
+│       (Repository Pattern)              │
+└──────────────┬──────────────────────────┘
+               │
+┌──────────────▼──────────────────────────┐
+│             Data Layer                  │
+│    (Room Database + Data Models)        │
+└─────────────────────────────────────────┘
 ```
 
-## Requirements
+### Project Structure
 
-- Android Studio Flamingo (2022.2.1) or later
-- JDK 8 or later
-- Android SDK 34
-- Gradle 8.0+
+```
+app/src/main/java/com/example/taskmanager/
+├── data/
+│   ├── Task.kt                    # Task entity
+│   ├── TaskDao.kt                 # Room DAO
+│   ├── TaskDatabase.kt            # Room database
+│   ├── TaskRepository.kt          # Repository pattern
+│   └── Converters.kt              # Type converters
+├── ui/
+│   ├── TaskViewModel.kt           # ViewModel with StateFlow
+│   ├── screens/
+│   │   ├── TaskListScreen.kt     # Main task list UI
+│   │   └── AddEditTaskScreen.kt  # Add/Edit task UI
+│   ├── navigation/
+│   │   └── Navigation.kt          # Navigation graph
+│   └── theme/
+│       ├── Color.kt               # Color palette
+│       ├── Theme.kt               # Material3 theme
+│       └── Type.kt                # Typography
+└── MainActivity.kt                # Entry point
+```
 
-## Getting Started
+## 🛠️ Tech Stack
 
-1. **Clone or download this project**
+### Core Technologies
+- **Kotlin** - Primary programming language
+- **Jetpack Compose** - Modern declarative UI framework
+- **Material Design 3** - Latest Material Design components
+
+### Architecture Components
+- **ViewModel** - Lifecycle-aware state management
+- **Room Database** - Local SQLite database abstraction
+- **Kotlin Coroutines** - Asynchronous programming
+- **StateFlow** - Reactive state management
+- **Navigation Compose** - Type-safe navigation
+
+### Testing
+- **JUnit4** - Unit testing framework
+- **Espresso** - UI testing
+- **Coroutines Test** - Testing coroutines
+- **Truth** - Fluent assertions library
+
+### Build & Tools
+- **Gradle KTS** - Build configuration
+- **Android Studio** - Development environment
+- **Git** - Version control
+
+## 📦 Dependencies
+
+Key libraries used in this project:
+
+```kotlin
+// Jetpack Compose
+implementation("androidx.compose.ui:ui")
+implementation("androidx.compose.material3:material3")
+implementation("androidx.activity:activity-compose:1.8.1")
+
+// Architecture Components
+implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2")
+implementation("androidx.navigation:navigation-compose:2.7.5")
+
+// Room Database
+implementation("androidx.room:room-runtime:2.6.0")
+implementation("androidx.room:room-ktx:2.6.0")
+kapt("androidx.room:room-compiler:2.6.0")
+
+// Coroutines
+implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+- **Android Studio Flamingo** (2022.2.1) or later
+- **JDK 17** or later
+- **Android SDK 34**
+- **Gradle 8.0+**
+
+### Installation
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/syedqayem123/task-manager-android.git
+cd task-manager-android
+```
 
 2. **Open in Android Studio**
    - Launch Android Studio
    - Select "Open an Existing Project"
-   - Navigate to the project directory and click "OK"
+   - Navigate to the cloned directory and click "OK"
 
 3. **Sync Gradle**
    - Android Studio will automatically prompt you to sync Gradle
-   - Click "Sync Now" if prompted
+   - Click "Sync Now"
    - Wait for the sync to complete
 
-4. **Run the app**
+4. **Configure JDK**
+   - Go to **File → Project Structure → SDK Location**
+   - Ensure Gradle JDK is set to **Java 17** or later
+   - Click "Apply" and "OK"
+
+5. **Run the app**
    - Connect an Android device or start an emulator
-   - Click the "Run" button (green play icon) in Android Studio
+   - Click the "Run" button (green play icon)
    - Select your device and click "OK"
 
-## What the App Does
+### Building from Command Line
 
-This is a simple starter app that demonstrates:
-- Basic Android Activity
-- Button click handling
-- TextView updates
-- Material Design theming
-- ConstraintLayout usage
+```bash
+# Debug build
+./gradlew assembleDebug
 
-The app displays a welcome message and a button. Each time you click the button, it updates the text to show how many times it has been clicked.
+# Release build
+./gradlew assembleRelease
 
-## App Icon
-
-The app currently uses a simple Android robot icon as a placeholder. This is a vector drawable that works on all Android versions.
-
-**To customize the app icon:**
-1. Use [Android Asset Studio](https://romannurik.github.io/AndroidAssetStudio/icons-launcher.html) to generate proper icons
-2. Or use Android Studio's built-in Image Asset tool: **Right-click `res` → New → Image Asset**
-3. Replace the existing `ic_launcher` resources with your custom icons
-
-## Customization
-
-### Change App Name
-Edit `app/src/main/res/values/strings.xml`:
-```xml
-<string name="app_name">YourAppName</string>
+# Run tests
+./gradlew test
+./gradlew connectedAndroidTest
 ```
 
-### Change Package Name
-1. Update the namespace in `app/build.gradle.kts`
-2. Update the applicationId in `app/build.gradle.kts`
-3. Refactor the package in Android Studio (right-click on package → Refactor → Rename)
+## 🧪 Testing
 
-### Change Colors
-Edit `app/src/main/res/values/colors.xml` to customize your app's color scheme.
+The app includes comprehensive unit and instrumentation tests:
 
-## Building for Release
+```bash
+# Run unit tests
+./gradlew test
 
-1. **Generate a signed APK**
-   - Build → Generate Signed Bundle/APK
-   - Follow the wizard to create a keystore and sign your app
+# Run instrumented tests (requires connected device/emulator)
+./gradlew connectedAndroidTest
 
-2. **Build from command line**
-   ```bash
-   ./gradlew assembleRelease
-   ```
+# Generate test coverage report
+./gradlew jacocoTestReport
+```
 
-## License
+### Test Coverage
+- ✅ Task data model tests
+- ✅ Repository pattern tests
+- ✅ ViewModel state management tests
+- ✅ Database operations tests
 
-This is a starter template - feel free to use it for your own projects!
+## 📸 Screenshots
 
-## Next Steps
+| Task List | Add Task | Task Details |
+|-----------|----------|--------------|
+| ![Screenshot 1](docs/screenshot1.png) | ![Screenshot 2](docs/screenshot2.png) | ![Screenshot 3](docs/screenshot3.png) |
 
-Consider adding:
-- More activities/screens
-- Navigation component
-- ViewModel and LiveData
-- Room database
-- Retrofit for API calls
-- Jetpack Compose for modern UI
+*Note: Add actual screenshots when running the app*
 
+## 🎯 Key Features Demonstrated
+
+This project showcases the following Android development skills:
+
+### 1. **Modern UI Development**
+- ✅ Jetpack Compose for declarative UI
+- ✅ Material Design 3 components
+- ✅ Responsive layouts and adaptive UI
+- ✅ Custom theming and styling
+
+### 2. **Architecture & Design Patterns**
+- ✅ MVVM architecture
+- ✅ Repository pattern
+- ✅ Separation of concerns
+- ✅ Dependency injection principles
+
+### 3. **Data Persistence**
+- ✅ Room Database implementation
+- ✅ Type converters for complex data
+- ✅ Database migrations
+- ✅ CRUD operations
+
+### 4. **Reactive Programming**
+- ✅ Kotlin Coroutines for async operations
+- ✅ StateFlow for reactive state management
+- ✅ Flow operators and transformations
+
+### 5. **Testing**
+- ✅ Unit tests with JUnit
+- ✅ Fake implementations for testing
+- ✅ Coroutines testing
+- ✅ Repository and ViewModel tests
+
+### 6. **Best Practices**
+- ✅ Kotlin coding conventions
+- ✅ Proper resource management
+- ✅ Error handling
+- ✅ Code documentation
+- ✅ Git version control
+
+## 🔄 Future Enhancements
+
+Potential features for future development:
+
+- [ ] **Task Categories** - Organize tasks by category
+- [ ] **Due Date Reminders** - Notifications for upcoming tasks
+- [ ] **Dark Mode** - Complete dark theme implementation
+- [ ] **Search & Sort** - Advanced filtering options
+- [ ] **Cloud Sync** - Firebase backend integration
+- [ ] **Task Sharing** - Share tasks with other users
+- [ ] **Widgets** - Home screen widgets
+- [ ] **Statistics** - Task completion analytics
+- [ ] **Recurring Tasks** - Support for recurring tasks
+- [ ] **Subtasks** - Break down tasks into subtasks
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Syed Qayem Mehdi**
+- GitHub: [@syedqayem123](https://github.com/syedqayem123)
+- LinkedIn: [Syed Qayem Mehdi](https://linkedin.com/in/syed-qayem-mehdi-7b1541215)
+- Email: syedqayem123@gmail.com
+
+## 🙏 Acknowledgments
+
+- Google Android Team for Jetpack libraries
+- Material Design Team for design guidelines
+- Android Developer Community
+
+## 📚 Learning Resources
+
+If you're learning Android development, here are some helpful resources:
+
+- [Android Developers Guide](https://developer.android.com/guide)
+- [Jetpack Compose Documentation](https://developer.android.com/jetpack/compose)
+- [Kotlin Documentation](https://kotlinlang.org/docs/home.html)
+- [Android Architecture Guide](https://developer.android.com/topic/architecture)
+
+---
+
+<p align="center">
+  Made with ❤️ and Kotlin
+</p>
+
+<p align="center">
+  <sub>Built as a portfolio project to demonstrate Android development skills</sub>
+</p>

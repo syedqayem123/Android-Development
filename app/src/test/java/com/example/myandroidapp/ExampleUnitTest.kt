@@ -1,18 +1,41 @@
-package com.example.myandroidapp
+package com.example.taskmanager
 
+import com.example.taskmanager.data.Priority
+import com.example.taskmanager.data.Task
 import org.junit.Test
-
 import org.junit.Assert.*
 
 /**
- * Example local unit test, which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
+ * Unit tests for Task data model
  */
-class ExampleUnitTest {
+class TaskTest {
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun `task creation with default values`() {
+        val task = Task(title = "Test", description = "Description")
+        
+        assertEquals("Test", task.title)
+        assertEquals("Description", task.description)
+        assertFalse(task.isCompleted)
+        assertEquals(Priority.MEDIUM, task.priority)
+    }
+    
+    @Test
+    fun `task with high priority`() {
+        val task = Task(
+            title = "Urgent Task",
+            description = "Important",
+            priority = Priority.HIGH
+        )
+        
+        assertEquals(Priority.HIGH, task.priority)
+    }
+    
+    @Test
+    fun `task completion toggle`() {
+        val task = Task(title = "Test", description = "Desc", isCompleted = false)
+        val completedTask = task.copy(isCompleted = true)
+        
+        assertTrue(completedTask.isCompleted)
     }
 }
 
